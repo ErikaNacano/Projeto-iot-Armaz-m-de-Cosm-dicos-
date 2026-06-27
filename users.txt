@@ -1,0 +1,4 @@
+admin|$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+utilizador|$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+usuario|$2y$10$9xY8zA7wB6vC5uD4tE3sF2rG1qH0pI9oU8yT7rE6wQ5pO4iU3yT2r
+

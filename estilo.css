@@ -1,0 +1,1123 @@
+/* ============================================================
+   ESTILO PERSONALIZADO - GlowStation / Armazém de Cosmédicos
+   Projeto IoT - Estação de Skincare Inteligente
+   Ficheiro CSS próprio (consolida o design usado em todas as páginas)
+   ============================================================ */
+
+/* ============================================ */
+/* BASE / RESET                                 */
+/* ============================================ */
+
+/* 
+   O seletor * (asterisco) seleciona TODOS os elementos HTML 
+   Isto é um "reset universal" - remove margens e paddings padrão
+   Garante consistência entre diferentes navegadores
+*/
+* {
+    margin: 0;      /* Remove a margem externa padrão de todos os elementos */
+    padding: 0;     /* Remove o espaçamento interno padrão de todos os elementos */
+    box-sizing: border-box; /* Faz com que padding e border sejam incluídos no tamanho total */
+}
+
+/* 
+   Seleciona os elementos html e body
+   Define a altura total como 100% da viewport (janela do navegador)
+   Necessário para layouts com footer fixo no fundo
+*/
+html, body {
+    height: 100%; /* Ocupa 100% da altura da janela do navegador */
+}
+
+/* 
+   Estilo base do elemento body
+   Aplica-se a toda a página
+*/
+body {
+    background: linear-gradient(135deg, #f8f0ff 0%, #ffe8f0 50%, #f0f4ff 100%);
+    /* Gradiente diagonal:
+       - #f8f0ff (roxo muito claro) no início (0%)
+       - #ffe8f0 (rosa claro) no meio (50%)
+       - #f0f4ff (azul claro) no fim (100%)
+    */
+    
+    min-height: 100vh; /* Altura mínima de 100% da viewport (garante que ocupa toda a tela) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Define a fonte:
+       - 'Segoe UI' (Windows)
+       - Tahoma (fallback)
+       - Geneva (fallback para Mac)
+       - Verdana (fallback)
+       - sans-serif (fallback genérico)
+    */
+}
+
+/* 
+   Wrapper usado no dashboard para fixar o footer no fundo
+   Envolve todo o conteúdo da página
+*/
+.wrapper {
+    display: flex; /* Ativa o layout flexível (CSS Flexbox) */
+    flex-direction: column; /* Organiza os elementos em coluna (vertical) */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+}
+
+/* ============================================ */
+/* TÍTULO PRINCIPAL (gradiente de texto)        */
+/* ============================================ */
+
+/* 
+   Classe .titulo-principal usada em várias páginas
+   Aplica um gradiente de cores ao texto
+*/
+.titulo-principal {
+    font-weight: 800; /* Negrito extremo (peso 800 de 900) */
+    
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 50%, #F27121 100%);
+    /* Gradiente diagonal:
+       - #6C3CE1 (roxo) no início (0%)
+       - #E9407A (rosa) no meio (50%)
+       - #F27121 (laranja) no fim (100%)
+    */
+    
+    -webkit-background-clip: text; /* Para Safari e Chrome: aplica o gradiente apenas ao texto */
+    -webkit-text-fill-color: transparent; /* Para Safari e Chrome: torna o texto transparente */
+    background-clip: text; /* Padrão CSS: aplica o gradiente apenas ao texto */
+    
+    text-shadow: none; /* Remove qualquer sombra de texto padrão */
+    letter-spacing: -1px; /* Aproxima ligeiramente as letras (espaçamento negativo) */
+}
+
+/* 
+   Tamanhos específicos para páginas de login e histórico
+   Sobrescreve o tamanho padrão dentro de .page-login e .page-historico
+*/
+.page-login .titulo-principal,
+.page-historico .titulo-principal {
+    font-size: 2.2rem; /* Tamanho da fonte: 2.2 vezes o tamanho base (cerca de 35px) */
+}
+
+/* 
+   Classe .slogan - usado na página inicial (index.php)
+*/
+.slogan {
+    color: #4a4a6a; /* Cor cinza escuro (meio roxado) */
+    font-weight: 300; /* Peso da fonte: 300 (leve, fino) */
+    font-size: 1.3rem; /* Tamanho da fonte: 1.3 vezes o tamanho base (cerca de 20.8px) */
+    max-width: 600px; /* Largura máxima de 600px (não fica muito largo) */
+    margin: 0 auto; /* Margem automática nas laterais (centraliza horizontalmente) */
+}
+
+/* ============================================ */
+/* PÁGINA INICIAL - BOTÃO ENTRAR E CARDS        */
+/* ============================================ */
+
+/* 
+   Classe .btn-entrar - botão principal "Entrar"
+   Usado na página inicial e na página de login
+*/
+.btn-entrar {
+    display: inline-block; /* Mostra como bloco inline (ocupa apenas o espaço necessário) */
+    
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 100%);
+    /* Gradiente diagonal: roxo para rosa */
+    
+    color: #fff; /* Cor do texto: branco */
+    font-weight: 600; /* Negrito (peso 600) */
+    border-radius: 50px; /* Cantos totalmente arredondados (metade da altura) */
+    text-decoration: none; /* Remove o sublinhado de links */
+    transition: all 0.3s ease; /* Animação suave para todas as propriedades, duração 0.3 segundos */
+    box-shadow: 0 8px 30px rgba(108, 60, 225, 0.35);
+    /* Sombra:
+       - deslocamento X: 0
+       - deslocamento Y: 8px (para baixo)
+       - desfoque: 30px
+       - cor: roxo (rgba) com 35% de opacidade
+    */
+    
+    border: none; /* Remove a borda padrão */
+    letter-spacing: 0.5px; /* Espaçamento entre letras: 0.5px */
+    cursor: pointer; /* Cursor do rato: mão (indica que é clicável) */
+}
+
+/* 
+   Efeito hover (quando o rato passa por cima do botão)
+*/
+.btn-entrar:hover {
+    box-shadow: 0 12px 40px rgba(108, 60, 225, 0.5);
+    /* Sombra mais forte:
+       - deslocamento Y: 12px (mais para baixo)
+       - desfoque: 40px (mais espalhada)
+       - opacidade: 50% (mais opaca)
+    */
+    
+    color: #fff; /* Mantém a cor do texto branca */
+}
+
+/* 
+   Efeito active (quando o botão está a ser clicado)
+*/
+.btn-entrar:active {
+    transform: translateY(0px); /* Remove a elevação (se houver) */
+}
+
+/* 
+   Variante grande do botão Entrar - usado na página inicial (index.php)
+   Só se aplica dentro de .page-home
+*/
+.page-home .btn-entrar {
+    font-size: 1.2rem; /* Tamanho da fonte: 1.2rem (cerca de 19.2px) */
+    padding: 16px 60px; /* Espaçamento interno: 16px em cima/baixo, 60px nas laterais */
+    min-width: 220px; /* Largura mínima de 220px */
+}
+
+/* 
+   Efeito hover na página inicial - eleva o botão
+*/
+.page-home .btn-entrar:hover {
+    transform: translateY(-3px); /* Move o botão 3px para cima */
+}
+
+/* 
+   Variante de formulário - botão Entrar da página de login
+   Largura total (100%)
+*/
+.page-login .btn-entrar {
+    font-size: 1.1rem; /* Tamanho da fonte: 1.1rem */
+    padding: 14px 30px; /* Espaçamento interno: 14px em cima/baixo, 30px nas laterais */
+    width: 100%; /* Ocupa 100% da largura do container */
+}
+
+/* 
+   Efeito hover na página de login
+*/
+.page-login .btn-entrar:hover {
+    transform: translateY(-2px); /* Move o botão 2px para cima */
+}
+
+/* 
+   Classe .card-funcionalidade - cards na página inicial
+*/
+.card-funcionalidade {
+    background: rgba(255, 255, 255, 0.7);
+    /* Fundo branco com 70% de opacidade (translúcido) */
+    
+    backdrop-filter: blur(10px); /* Efeito de vidro fosco (desfoque do fundo) */
+    border-radius: 20px; /* Cantos arredondados com 20px */
+    padding: 25px 20px; /* Espaçamento interno: 25px em cima/baixo, 20px nas laterais */
+    transition: all 0.3s ease; /* Transição suave para todas as propriedades */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda branca com 30% de opacidade */
+}
+
+/* 
+   Efeito hover nos cards da página inicial
+*/
+.card-funcionalidade:hover {
+    transform: translateY(-5px); /* Eleva o card 5px para cima */
+    background: rgba(255, 255, 255, 0.9); /* Fundo mais opaco (90%) */
+    box-shadow: 0 10px 40px rgba(108, 60, 225, 0.15);
+    /* Sombra roxa com 15% de opacidade */
+}
+
+/* 
+   Títulos dos cards (h3) na página inicial
+*/
+.card-funcionalidade h3 {
+    font-weight: 700; /* Negrito (peso 700) */
+    color: #2c2c4a; /* Cor cinza escuro (meio roxado) */
+    font-size: 1.4rem; /* Tamanho da fonte: 1.4rem */
+}
+
+/* 
+   Parágrafos dos cards na página inicial
+*/
+.card-funcionalidade p {
+    color: #6a6a8a; /* Cor cinza claro (meio roxado) */
+    margin-bottom: 0; /* Remove a margem inferior padrão */
+}
+
+/* ============================================ */
+/* LOGIN - CARD E FORMULÁRIO                    */
+/* ============================================ */
+
+/* 
+   Classe .card-login - card flutuante da página de login
+*/
+.card-login {
+    background: rgba(255, 255, 255, 0.85); /* Fundo branco com 85% de opacidade */
+    backdrop-filter: blur(20px); /* Efeito de vidro fosco (desfoque 20px) */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda branca com 30% de opacidade */
+    border-radius: 24px !important; /* Cantos arredondados 24px (com !important para sobrescrever Bootstrap) */
+    box-shadow: 0 20px 60px rgba(108, 60, 225, 0.15);
+    /* Sombra roxa com 15% de opacidade */
+    
+    transition: all 0.3s ease; /* Transição suave */
+    max-width: 440px; /* Largura máxima de 440px */
+    margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+/* 
+   Efeito hover no card de login
+*/
+.card-login:hover {
+    box-shadow: 0 30px 80px rgba(108, 60, 225, 0.2);
+    /* Sombra mais forte: maior deslocamento e mais opacidade */
+}
+
+/* 
+   Corpo do card de login (padding interno)
+   !important para sobrescrever o Bootstrap
+*/
+.card-login .card-body {
+    padding: 2.5rem 2rem !important; /* Espaçamento interno: 2.5rem em cima/baixo, 2rem nas laterais */
+}
+
+/* 
+   Subtítulo da página de login
+*/
+.subtitulo-login {
+    color: #4a4a6a; /* Cor cinza escuro */
+    font-weight: 300; /* Peso da fonte: 300 (leve) */
+    font-size: 1.1rem; /* Tamanho da fonte: 1.1rem */
+    margin-bottom: 1.8rem; /* Margem inferior de 1.8rem */
+}
+
+/* 
+   Campos de input do formulário de login
+*/
+.form-control-login {
+    background: rgba(255, 255, 255, 0.8); /* Fundo branco com 80% de opacidade */
+    border: 2px solid rgba(108, 60, 225, 0.1); /* Borda roxa com 10% de opacidade, 2px de espessura */
+    border-radius: 12px; /* Cantos arredondados 12px */
+    padding: 12px 18px; /* Espaçamento interno: 12px em cima/baixo, 18px nas laterais */
+    font-size: 1rem; /* Tamanho da fonte: 1rem (16px) */
+    transition: all 0.3s ease; /* Transição suave */
+    color: #2c2c4a; /* Cor do texto: cinza escuro */
+}
+
+/* 
+   Input em foco (quando o utilizador clica no campo)
+*/
+.form-control-login:focus {
+    border-color: #6C3CE1; /* Borda fica roxa */
+    box-shadow: 0 0 0 4px rgba(108, 60, 225, 0.1);
+    /* Sombra: roxa com 10% de opacidade, espalhamento 4px */
+    
+    background: white; /* Fundo fica branco (mais opaco) */
+}
+
+/* 
+   Placeholder (texto de exemplo nos inputs)
+   ::placeholder é um pseudo-elemento
+*/
+.form-control-login::placeholder {
+    color: #aaaac0; /* Cor cinza claro (meio roxado) */
+}
+
+/* 
+   Rótulos (labels) dos campos do formulário
+*/
+.form-label {
+    font-weight: 600; /* Negrito (peso 600) */
+    color: #4a4a6a; /* Cor cinza escuro */
+    font-size: 0.9rem; /* Tamanho da fonte: 0.9rem */
+    margin-bottom: 0.4rem; /* Margem inferior de 0.4rem */
+}
+
+/* 
+   Classe .btn-voltar - botão "Voltar" na página de login
+*/
+.btn-voltar {
+    display: inline-flex; /* Mostra como flex inline (alinhamento flexível) */
+    align-items: center; /* Alinha os itens verticalmente ao centro */
+    justify-content: center; /* Alinha os itens horizontalmente ao centro */
+    gap: 8px; /* Espaçamento entre os itens internos de 8px */
+    
+    background: rgba(108, 60, 225, 0.08); /* Fundo roxo com 8% de opacidade */
+    color: #6C3CE1; /* Cor do texto: roxo */
+    font-size: 0.95rem; /* Tamanho da fonte: 0.95rem */
+    font-weight: 500; /* Peso da fonte: 500 (médio) */
+    padding: 10px 24px; /* Espaçamento interno: 10px em cima/baixo, 24px nas laterais */
+    border-radius: 50px; /* Cantos totalmente arredondados */
+    text-decoration: none; /* Remove sublinhado de links */
+    transition: all 0.3s ease; /* Transição suave */
+    border: 2px solid rgba(108, 60, 225, 0.15); /* Borda roxa com 15% de opacidade */
+    cursor: pointer; /* Cursor de mão (clicável) */
+}
+
+/* 
+   Efeito hover no botão "Voltar"
+*/
+.btn-voltar:hover {
+    background: rgba(108, 60, 225, 0.15); /* Fundo roxo com 15% de opacidade */
+    border-color: #6C3CE1; /* Borda fica totalmente roxa */
+    transform: translateX(-3px); /* Move 3px para a esquerda */
+    color: #6C3CE1; /* Mantém a cor roxa */
+}
+
+/* 
+   Classe .divisoria-botoes - divisória com "ou" na página de login
+*/
+.divisoria-botoes {
+    display: flex; /* Layout flexível */
+    align-items: center; /* Alinha verticalmente ao centro */
+    gap: 12px; /* Espaçamento de 12px entre os elementos */
+    margin: 16px 0 8px 0; /* Margem: 16px em cima, 0 nas laterais, 8px em baixo */
+}
+
+/* 
+   Linhas da divisória
+*/
+.divisoria-botoes .linha {
+    flex: 1; /* Ocupa o espaço disponível igualmente */
+    height: 1px; /* Altura de 1px (linha fina) */
+    background: rgba(108, 60, 225, 0.1); /* Cor roxa com 10% de opacidade */
+}
+
+/* 
+   Texto "ou" na divisória
+*/
+.divisoria-botoes .ou {
+    color: #aaaac0; /* Cor cinza claro */
+    font-size: 0.8rem; /* Tamanho da fonte: 0.8rem */
+    font-weight: 500; /* Peso da fonte: 500 (médio) */
+    text-transform: uppercase; /* Converte o texto para maiúsculas */
+    letter-spacing: 1px; /* Espaçamento entre letras de 1px */
+}
+
+/* 
+   Classe .alert-erro - mensagem de erro na página de login
+*/
+.alert-erro {
+    background: rgba(239, 68, 68, 0.1); /* Fundo vermelho com 10% de opacidade */
+    border: 1px solid rgba(239, 68, 68, 0.2); /* Borda vermelha com 20% de opacidade */
+    color: #DC2626; /* Cor do texto: vermelho escuro */
+    border-radius: 12px; /* Cantos arredondados 12px */
+    padding: 10px 16px; /* Espaçamento interno: 10px em cima/baixo, 16px nas laterais */
+    font-size: 0.95rem; /* Tamanho da fonte: 0.95rem */
+}
+
+/* 
+   Classe .dica-usuarios - dica dos utilizadores disponíveis
+*/
+.dica-usuarios {
+    background: rgba(108, 60, 225, 0.05); /* Fundo roxo com 5% de opacidade */
+    border-radius: 12px; /* Cantos arredondados 12px */
+    padding: 12px 16px; /* Espaçamento interno: 12px em cima/baixo, 16px nas laterais */
+    margin-top: 1.2rem; /* Margem superior de 1.2rem */
+}
+
+/* 
+   Parágrafos dentro da dica de utilizadores
+*/
+.dica-usuarios p {
+    margin: 0; /* Remove a margem padrão */
+    color: #6a6a8a; /* Cor cinza claro */
+    font-size: 0.85rem; /* Tamanho da fonte: 0.85rem */
+}
+
+/* 
+   Texto em negrito na dica de utilizadores
+*/
+.dica-usuarios strong {
+    color: #6C3CE1; /* Cor roxa */
+}
+
+/* 
+   Dica da senha na dica de utilizadores
+*/
+.dica-usuarios .senha-dica {
+    color: #E9407A; /* Cor rosa */
+}
+
+/* ============================================ */
+/* NAVBAR (dashboard e histórico)               */
+/* ============================================ */
+
+/* 
+   Classe .navbar-custom - barra de navegação personalizada
+*/
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.95) !important; 
+    /* Fundo branco com 95% de opacidade, !important para sobrescrever Bootstrap */
+    
+    backdrop-filter: blur(20px); /* Efeito de vidro fosco */
+    flex-shrink: 0; /* Não encolhe em layouts flexíveis */
+    box-shadow: 0 4px 30px rgba(108, 60, 225, 0.08);
+    /* Sombra roxa com 8% de opacidade */
+    
+    border-bottom: 1px solid rgba(108, 60, 225, 0.05);
+    /* Borda inferior roxa com 5% de opacidade */
+    
+    padding: 12px 0; /* Espaçamento interno: 12px em cima/baixo, 0 nas laterais */
+}
+
+/* 
+   Logo na navbar (marca)
+*/
+.navbar-custom .navbar-brand {
+    font-weight: 800; /* Negrito extremo */
+    
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 50%, #F27121 100%);
+    /* Gradiente diagonal: roxo → rosa → laranja */
+    
+    -webkit-background-clip: text; /* Para Chrome/Safari */
+    -webkit-text-fill-color: transparent; /* Para Chrome/Safari */
+    background-clip: text; /* Padrão CSS */
+    
+    letter-spacing: -0.5px; /* Espaçamento negativo entre letras */
+    font-size: 1.3rem; /* Tamanho da fonte: 1.3rem */
+}
+
+/* 
+   Efeito hover na logo
+*/
+.navbar-custom .navbar-brand:hover {
+    opacity: 0.8; /* Reduz a opacidade para 80% */
+}
+
+/* 
+   Classe .user-name - nome do utilizador na navbar
+*/
+.user-name {
+    color: #4a4a6a; /* Cor cinza escuro */
+    font-weight: 500; /* Peso médio (500) */
+    font-size: 0.95rem; /* Tamanho da fonte: 0.95rem */
+    background: rgba(108, 60, 225, 0.06); /* Fundo roxo com 6% de opacidade */
+    padding: 6px 16px; /* Espaçamento interno: 6px em cima/baixo, 16px nas laterais */
+    border-radius: 50px; /* Cantos totalmente arredondados */
+    border: 1px solid rgba(108, 60, 225, 0.08); /* Borda roxa com 8% de opacidade */
+}
+
+/* 
+   Ícone do utilizador
+*/
+.user-name .user-icon {
+    margin-right: 6px; /* Margem direita de 6px */
+}
+
+/* 
+   Classe .btn-nav - botões da navbar
+*/
+.btn-nav {
+    padding: 8px 20px; /* Espaçamento interno: 8px em cima/baixo, 20px nas laterais */
+    border-radius: 50px; /* Cantos totalmente arredondados */
+    font-weight: 500; /* Peso médio (500) */
+    font-size: 0.9rem; /* Tamanho da fonte: 0.9rem */
+    transition: all 0.3s ease; /* Transição suave para todas as propriedades */
+    border: none; /* Remove a borda padrão */
+    text-decoration: none; /* Remove sublinhado de links */
+    display: inline-flex; /* Mostra como flex inline */
+    align-items: center; /* Alinha verticalmente ao centro */
+    gap: 6px; /* Espaçamento de 6px entre os itens internos */
+}
+
+/* 
+   Classe .btn-nav-primary - botão primário (roxo)
+*/
+.btn-nav-primary {
+    background: linear-gradient(135deg, #6C3CE1 0%, #8B5CF6 100%);
+    /* Gradiente diagonal: roxo para roxo mais claro */
+    
+    color: white; /* Cor do texto: branco */
+    box-shadow: 0 4px 15px rgba(108, 60, 225, 0.3);
+    /* Sombra roxa com 30% de opacidade */
+}
+
+/* 
+   Efeito hover no botão primário
+*/
+.btn-nav-primary:hover {
+    transform: translateY(-2px); /* Eleva 2px para cima */
+    box-shadow: 0 8px 25px rgba(108, 60, 225, 0.4);
+    /* Sombra mais forte */
+    
+    color: white; /* Mantém o texto branco */
+}
+
+/* 
+   Classe .btn-nav-danger - botão de perigo (vermelho)
+*/
+.btn-nav-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+    /* Gradiente diagonal: vermelho para vermelho mais claro */
+    
+    color: white; /* Cor do texto: branco */
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    /* Sombra vermelha com 30% de opacidade */
+}
+
+/* 
+   Efeito hover no botão de perigo
+*/
+.btn-nav-danger:hover {
+    transform: translateY(-2px); /* Eleva 2px para cima */
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+    /* Sombra mais forte */
+    
+    color: white; /* Mantém o texto branco */
+}
+
+/* 
+   Classe .btn-nav-secondary - botão secundário (para "Voltar")
+*/
+.btn-nav-secondary {
+    background: rgba(108, 60, 225, 0.08); /* Fundo roxo com 8% de opacidade */
+    color: #6C3CE1; /* Cor do texto: roxo */
+    border: 1px solid rgba(108, 60, 225, 0.15); /* Borda roxa com 15% de opacidade */
+}
+
+/* 
+   Efeito hover no botão secundário
+*/
+.btn-nav-secondary:hover {
+    background: rgba(108, 60, 225, 0.15); /* Fundo roxo com 15% de opacidade */
+    transform: translateX(-2px); /* Move 2px para a esquerda */
+    color: #6C3CE1; /* Mantém a cor roxa */
+}
+
+/* ============================================ */
+/* CARDS DO DASHBOARD                           */
+/* ============================================ */
+
+/* 
+   Classe .card-dashboard - cards dos sensores e atuadores no dashboard
+*/
+.card-dashboard {
+    background: rgba(255, 255, 255, 0.85); /* Fundo branco com 85% de opacidade */
+    backdrop-filter: blur(20px); /* Efeito de vidro fosco */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda branca com 30% de opacidade */
+    border-radius: 24px !important; /* Cantos arredondados 24px, sobrescreve Bootstrap */
+    box-shadow: 0 10px 40px rgba(108, 60, 225, 0.1);
+    /* Sombra roxa com 10% de opacidade */
+    
+    transition: all 0.3s ease; /* Transição suave */
+    height: 100%; /* Altura de 100% (todos os cards com a mesma altura) */
+}
+
+/* 
+   Efeito hover nos cards do dashboard
+*/
+.card-dashboard:hover {
+    transform: translateY(-8px); /* Eleva 8px para cima */
+    box-shadow: 0 20px 60px rgba(108, 60, 225, 0.2);
+    /* Sombra mais forte */
+}
+
+/* 
+   Corpo dos cards do dashboard (padding interno)
+*/
+.card-dashboard .card-body {
+    padding: 2rem 1.5rem !important; 
+    /* Espaçamento interno: 2rem em cima/baixo, 1.5rem nas laterais */
+}
+
+/* 
+   Título dos cards do dashboard
+*/
+.card-dashboard .card-title {
+    font-weight: 700; /* Negrito (peso 700) */
+    color: #2c2c4a; /* Cor cinza escuro */
+    font-size: 1.3rem; /* Tamanho da fonte: 1.3rem */
+    margin-bottom: 1rem; /* Margem inferior de 1rem */
+}
+
+/* 
+   Classe .sensor-valor - valor grande dos sensores (ex: 23.5)
+*/
+.sensor-valor {
+    font-size: 3rem; /* Tamanho da fonte: 3rem (cerca de 48px) */
+    font-weight: 800; /* Negrito extremo (800) */
+    
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 100%);
+    /* Gradiente diagonal: roxo para rosa */
+    
+    -webkit-background-clip: text; /* Para Chrome/Safari */
+    -webkit-text-fill-color: transparent; /* Para Chrome/Safari */
+    background-clip: text; /* Padrão CSS */
+    
+    margin: 0.5rem 0; /* Margem: 0.5rem em cima/baixo, 0 nas laterais */
+}
+
+/* 
+   Texto secundário (cinza) nos cards do dashboard
+   !important para sobrescrever o Bootstrap
+*/
+.card-dashboard .text-muted {
+    color: #6a6a8a !important; /* Cor cinza claro */
+    font-weight: 400; /* Peso normal (400) */
+}
+
+/* 
+   Botão "Ver Histórico" nos cards do dashboard
+*/
+.card-dashboard .btn-outline-primary {
+    border-color: rgba(108, 60, 225, 0.3); /* Borda roxa com 30% de opacidade */
+    color: #6C3CE1; /* Cor do texto: roxo */
+    border-radius: 50px; /* Cantos totalmente arredondados */
+    padding: 6px 20px; /* Espaçamento interno: 6px em cima/baixo, 20px nas laterais */
+    font-weight: 500; /* Peso médio (500) */
+    transition: all 0.3s ease; /* Transição suave */
+    font-size: 0.85rem; /* Tamanho da fonte: 0.85rem */
+}
+
+/* 
+   Efeito hover no botão "Ver Histórico"
+*/
+.card-dashboard .btn-outline-primary:hover {
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 100%);
+    /* Gradiente roxo-rosa */
+    
+    border-color: transparent; /* Borda transparente */
+    color: white; /* Texto branco */
+    transform: scale(1.05); /* Aumenta 5% */
+}
+
+/* 
+   Classe .status-indicador - indicadores de status (bolinhas coloridas)
+*/
+.status-indicador {
+    display: inline-block; /* Mostra como bloco inline */
+    width: 10px; /* Largura: 10px */
+    height: 10px; /* Altura: 10px */
+    border-radius: 50%; /* Forma circular (50% de raio) */
+    margin-right: 6px; /* Margem direita de 6px */
+}
+
+/* 
+   Classe .status-ok - indicador verde (bom)
+*/
+.status-ok {
+    background: #10B981; /* Cor verde */
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    /* Sombra verde com 50% de opacidade */
+}
+
+/* 
+   Classe .status-alerta - indicador amarelo (atenção)
+*/
+.status-alerta {
+    background: #F59E0B; /* Cor amarelo */
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    /* Sombra amarela com 50% de opacidade */
+}
+
+/* 
+   Classe .status-perigo - indicador vermelho (perigo)
+*/
+.status-perigo {
+    background: #EF4444; /* Cor vermelho */
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    /* Sombra vermelha com 50% de opacidade */
+}
+
+/* 
+   Classe .card-icon - ícones dos cards (grandes)
+*/
+.card-icon {
+    font-size: 2.5rem; /* Tamanho da fonte: 2.5rem (cerca de 40px) */
+    display: block; /* Mostra como bloco (ocupa toda a largura) */
+    margin-bottom: 0.5rem; /* Margem inferior de 0.5rem */
+}
+
+/* 
+   Classe .titulo-secundario - título secundário
+*/
+.titulo-secundario {
+    font-weight: 700; /* Negrito (peso 700) */
+    color: #4a4a6a; /* Cor cinza escuro */
+    font-size: 1.6rem; /* Tamanho da fonte: 1.6rem */
+}
+
+/* ============================================ */
+/* HISTÓRICO - SELETOR DE SENSOR                */
+/* ============================================ */
+
+/* 
+   Classe .btn-sensor - botões de seleção de sensor/atuador
+*/
+.btn-sensor {
+    padding: 8px 24px; /* Espaçamento interno: 8px em cima/baixo, 24px nas laterais */
+    border-radius: 50px; /* Cantos totalmente arredondados */
+    font-weight: 500; /* Peso médio (500) */
+    font-size: 0.9rem; /* Tamanho da fonte: 0.9rem */
+    transition: all 0.3s ease; /* Transição suave */
+    border: 2px solid rgba(108, 60, 225, 0.15); /* Borda roxa com 15% de opacidade */
+    color: #6a6a8a; /* Cor cinza claro */
+    background: rgba(255, 255, 255, 0.5); /* Fundo branco com 50% de opacidade */
+    text-decoration: none; /* Remove sublinhado de links */
+}
+
+/* 
+   Efeito hover nos botões de seleção
+*/
+.btn-sensor:hover {
+    background: rgba(108, 60, 225, 0.08); /* Fundo roxo com 8% de opacidade */
+    border-color: #6C3CE1; /* Borda totalmente roxa */
+    color: #6C3CE1; /* Texto roxo */
+    transform: translateY(-2px); /* Eleva 2px para cima */
+}
+
+/* 
+   Estado ativo (selecionado) dos botões de seleção
+*/
+.btn-sensor.active {
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 100%);
+    /* Gradiente roxo-rosa */
+    
+    border-color: transparent; /* Borda transparente */
+    color: white; /* Texto branco */
+    box-shadow: 0 4px 20px rgba(108, 60, 225, 0.3);
+    /* Sombra roxa com 30% de opacidade */
+}
+
+/* ============================================ */
+/* HISTÓRICO - GRÁFICO E TABELA                 */
+/* ============================================ */
+
+/* 
+   Classe .card-grafico - card do gráfico na página de histórico
+*/
+.card-grafico {
+    background: rgba(255, 255, 255, 0.85); /* Fundo branco com 85% de opacidade */
+    backdrop-filter: blur(20px); /* Efeito de vidro fosco */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda branca com 30% de opacidade */
+    border-radius: 24px !important; /* Cantos arredondados 24px, sobrescreve Bootstrap */
+    box-shadow: 0 10px 40px rgba(108, 60, 225, 0.1);
+    /* Sombra roxa com 10% de opacidade */
+    
+    transition: all 0.3s ease; /* Transição suave */
+    overflow: hidden; /* Esconde conteúdo que ultrapassa os cantos arredondados */
+}
+
+/* 
+   Efeito hover no card do gráfico
+*/
+.card-grafico:hover {
+    box-shadow: 0 20px 60px rgba(108, 60, 225, 0.15);
+    /* Sombra mais forte */
+}
+
+/* 
+   Corpo do card do gráfico
+*/
+.card-grafico .card-body {
+    padding: 2rem !important; /* Espaçamento interno de 2rem em todos os lados */
+}
+
+/* 
+   Classe .card-tabela - card da tabela na página de histórico
+*/
+.card-tabela {
+    background: rgba(255, 255, 255, 0.85); /* Fundo branco com 85% de opacidade */
+    backdrop-filter: blur(20px); /* Efeito de vidro fosco */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda branca com 30% de opacidade */
+    border-radius: 24px !important; /* Cantos arredondados 24px, sobrescreve Bootstrap */
+    box-shadow: 0 10px 40px rgba(108, 60, 225, 0.1);
+    /* Sombra roxa com 10% de opacidade */
+    
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+/* 
+   Efeito hover no card da tabela
+*/
+.card-tabela:hover {
+    box-shadow: 0 20px 60px rgba(108, 60, 225, 0.15);
+    /* Sombra mais forte */
+}
+
+/* 
+   Corpo do card da tabela
+*/
+.card-tabela .card-body {
+    padding: 2rem !important; /* Espaçamento interno de 2rem em todos os lados */
+}
+
+/* 
+   Classe .table-historico - tabela de histórico
+*/
+.table-historico {
+    margin-bottom: 0; /* Remove a margem inferior padrão */
+}
+
+/* 
+   Cabeçalho da tabela de histórico (thead)
+*/
+.table-historico thead th {
+    background: linear-gradient(135deg, #6C3CE1 0%, #8B5CF6 100%);
+    /* Gradiente diagonal: roxo para roxo mais claro */
+    
+    color: white; /* Texto branco */
+    font-weight: 600; /* Negrito (peso 600) */
+    border: none; /* Remove a borda padrão */
+    padding: 12px 16px; /* Espaçamento interno: 12px em cima/baixo, 16px nas laterais */
+    font-size: 0.95rem; /* Tamanho da fonte: 0.95rem */
+}
+
+/* 
+   Células da tabela de histórico (tbody td)
+*/
+.table-historico tbody td {
+    padding: 12px 16px; /* Espaçamento interno: 12px em cima/baixo, 16px nas laterais */
+    vertical-align: middle; /* Alinha verticalmente ao meio */
+    border-bottom: 1px solid rgba(108, 60, 225, 0.05);
+    /* Borda inferior roxa com 5% de opacidade */
+    
+    color: #2c2c4a; /* Cor cinza escuro */
+}
+
+/* 
+   Linhas da tabela em hover (quando o rato passa por cima)
+*/
+.table-historico tbody tr:hover {
+    background: rgba(108, 60, 225, 0.03);
+    /* Fundo roxo com 3% de opacidade */
+}
+
+/* 
+   Última linha da tabela sem borda
+*/
+.table-historico tbody tr:last-child td {
+    border-bottom: none; /* Remove a borda inferior */
+}
+
+/* 
+   Classe .badge-valor - badges (etiquetas) para valores na tabela
+*/
+.badge-valor {
+    padding: 6px 16px; /* Espaçamento interno: 6px em cima/baixo, 16px nas laterais */
+    border-radius: 50px; /* Cantos totalmente arredondados */
+    font-weight: 600; /* Negrito (peso 600) */
+    font-size: 0.95rem; /* Tamanho da fonte: 0.95rem */
+    background: linear-gradient(135deg, #6C3CE1 0%, #E9407A 100%);
+    /* Gradiente roxo-rosa */
+    
+    color: white; /* Texto branco */
+}
+
+/* 
+   Classe .badge-valor-on - badge para estado ON (verde)
+*/
+.badge-valor-on {
+    background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+    /* Gradiente verde */
+}
+
+/* 
+   Classe .badge-valor-off - badge para estado OFF (cinza)
+*/
+.badge-valor-off {
+    background: linear-gradient(135deg, #9CA3AF 0%, #6B7280 100%);
+    /* Gradiente cinza */
+}
+
+/* 
+   Classe .separador-botoes - separador visual entre botões
+*/
+.separador-botoes {
+    width: 1px; /* Largura de 1px */
+    background: rgba(108, 60, 225, 0.15); /* Cor roxa com 15% de opacidade */
+    margin: 0 4px; /* Margem: 0 em cima/baixo, 4px nas laterais */
+    align-self: stretch; /* Estica verticalmente para ocupar o espaço */
+}
+
+/* 
+   Classe .grafico-wrapper - wrapper do gráfico (altura fixa)
+*/
+.grafico-wrapper {
+    position: relative; /* Para posicionar elementos filhos */
+    height: 280px; /* Altura fixa de 280px */
+    width: 100%; /* Largura total do container */
+}
+
+/* ============================================ */
+/* RODAPÉ (usado em todas as páginas)           */
+/* ============================================ */
+
+/* 
+   Classe .footer-glow - rodapé com efeito de brilho
+*/
+.footer-glow {
+    background: rgba(255, 255, 255, 0.8); /* Fundo branco com 80% de opacidade */
+    backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+    padding: 18px 0; /* Espaçamento interno: 18px em cima/baixo, 0 nas laterais */
+    text-align: center; /* Texto centralizado */
+    border-top: 1px solid rgba(108, 60, 225, 0.1);
+    /* Borda superior roxa com 10% de opacidade */
+}
+
+/* 
+   Parágrafos no rodapé
+*/
+.footer-glow p {
+    margin: 0; /* Remove a margem padrão */
+    color: #6a6a8a; /* Cor cinza claro */
+    font-weight: 400; /* Peso normal (400) */
+    font-size: 0.9rem; /* Tamanho da fonte: 0.9rem */
+}
+
+/* 
+   Página inicial - tamanho ligeiramente maior no rodapé
+*/
+.page-home .footer-glow p {
+    font-size: 0.95rem; /* Tamanho da fonte: 0.95rem */
+}
+
+/* 
+   Texto "Armazém" com gradiente (span dentro do rodapé)
+*/
+.footer-glow p span {
+    background: linear-gradient(135deg, #6C3CE1, #E9407A);
+    /* Gradiente roxo-rosa */
+    
+    -webkit-background-clip: text; /* Para Chrome/Safari */
+    -webkit-text-fill-color: transparent; /* Para Chrome/Safari */
+    font-weight: 600; /* Negrito (peso 600) */
+}
+
+/* 
+   Footer fixo nas páginas com layout em wrapper/flex
+*/
+.footer-glow.fixed-bottom-custom,
+.wrapper .footer-glow,
+.page-historico .footer-glow {
+    flex-shrink: 0; /* Não encolhe */
+    position: fixed; /* Posição fixa na tela */
+    bottom: 0; /* Alinhado ao fundo */
+    left: 0; /* Alinhado à esquerda */
+    width: 100%; /* Largura total */
+    z-index: 999; /* Fica acima de outros elementos */
+}
+
+/* 
+   historico.php - padding no body para espaço do footer fixo
+*/
+body.page-historico {
+    padding-bottom: 80px; /* Espaço inferior de 80px */
+}
+
+/* ============================================ */
+/* GRID 4 COLUNAS EM TELAS GRANDES (dashboard)  */
+/* ============================================ */
+
+/* 
+   Media query para telas com largura >= 1200px
+*/
+@media (min-width: 1200px) {
+    .col-xl-3 {
+        flex: 0 0 auto; /* Não cresce, não encolhe */
+        width: 25%; /* Ocupa 25% da largura (4 colunas) */
+    }
+}
+
+/* ============================================ */
+/* RESPONSIVO - AJUSTES PARA DISPOSITIVOS MÓVEIS */
+/* ============================================ */
+
+/* 
+   Media query para telas com largura <= 768px (telemóveis e tablets pequenos)
+*/
+@media (max-width: 768px) {
+    
+    /* ===== PÁGINA INICIAL ===== */
+    .page-home .titulo-principal {
+        font-size: 2.8rem !important; /* Tamanho menor */
+    }
+
+    .slogan {
+        font-size: 1rem; /* Tamanho menor */
+        padding: 0 20px; /* Espaçamento lateral */
+    }
+
+    .page-home .btn-entrar {
+        padding: 14px 40px; /* Espaçamento menor */
+        font-size: 1rem; /* Tamanho menor */
+        min-width: 180px; /* Largura mínima menor */
+    }
+
+    .card-funcionalidade {
+        margin-bottom: 15px; /* Margem inferior */
+    }
+
+    /* ===== LOGIN ===== */
+    .page-login .titulo-principal {
+        font-size: 1.8rem !important; /* Tamanho menor */
+    }
+
+    .card-login .card-body {
+        padding: 2rem 1.5rem !important; /* Espaçamento menor */
+    }
+
+    .page-login .btn-entrar {
+        font-size: 1rem; /* Tamanho menor */
+        padding: 12px 20px; /* Espaçamento menor */
+    }
+
+    .btn-voltar {
+        font-size: 0.85rem; /* Tamanho menor */
+        padding: 8px 18px; /* Espaçamento menor */
+    }
+
+    /* ===== DASHBOARD ===== */
+    .page-dashboard .titulo-principal {
+        font-size: 2rem; /* Tamanho menor */
+    }
+
+    /* ===== HISTÓRICO ===== */
+    .page-historico .titulo-principal {
+        font-size: 1.6rem !important; /* Tamanho menor */
+    }
+
+    /* ===== CARDS E VALORES ===== */
+    .sensor-valor {
+        font-size: 2.5rem; /* Tamanho menor (de 3rem para 2.5rem) */
+    }
+
+    .card-dashboard .card-body {
+        padding: 1.5rem 1rem !important; /* Espaçamento menor */
+    }
+
+    .navbar-custom .navbar-brand {
+        font-size: 1rem; /* Tamanho menor */
+    }
+
+    .user-name {
+        font-size: 0.8rem; /* Tamanho menor */
+        padding: 4px 12px; /* Espaçamento menor */
+    }
+
+    .btn-nav {
+        font-size: 0.8rem; /* Tamanho menor */
+        padding: 6px 14px; /* Espaçamento menor */
+    }
+
+    /* Esconde o texto dos botões em telas pequenas (mostra apenas ícones) */
+    .btn-nav span {
+        display: none; /* Esconde o texto */
+    }
+
+    .card-grafico .card-body,
+    .card-tabela .card-body {
+        padding: 1.2rem !important; /* Espaçamento menor */
+    }
+
+    .btn-sensor {
+        font-size: 0.8rem; /* Tamanho menor */
+        padding: 6px 14px; /* Espaçamento menor */
+    }
+
+    .table-historico thead th,
+    .table-historico tbody td {
+        padding: 8px 12px; /* Espaçamento menor */
+        font-size: 0.85rem; /* Tamanho menor */
+    }
+
+    .grafico-wrapper {
+        height: 200px; /* Altura menor (de 280px para 200px) */
+    }
+
+    .badge-valor-alerta {
+        background: #fef3c7; /* Cor de fundo amarelo claro */
+        color: #92400e; /* Cor do texto: castanho escuro */
+    }
+}
